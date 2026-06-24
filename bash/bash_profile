@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+declare -a files=(
+    $HOME/dotfiles/bash/exports # Configuration
+#    $HOME/dotfiles/bash/aliases # Aliases
+    $HOME/dotfiles/bash/prompt # Custom bash prompt
+    $HOME/dotfiles/git/git-completion.bash # Git tab-completion for bash
+    $HOME/.bash_profile.local # Local and private settings not under version control (e.g. git credentials)
+)
+
+# If these files are readable, source them
+for index in ${!files[*]}
+do
+    if [[ -r ${files[$index]} ]]; then
+        source ${files[$index]}
+    fi
+done
+
+unset files
+
