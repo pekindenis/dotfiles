@@ -7,31 +7,6 @@ DOTFILES_GIT_BRANCH="master"
 DOTFILES_BOOTSTRAP="${DOTFILES_GIT_REPO}/raw/${DOTFILES_GIT_BRANCH}/`basename $0`"
 DOTFILES_TARBALL_PATH="${DOTFILES_GIT_REPO}/archive/${DOTFILES_GIT_BRANCH}.tar.gz"
 
-# Processing options
-while : ; do
-    case "$1" in
-        -e | --with-extra) # Also download and update side configurations
-            with_extra=1
-            shift;;
-        -k | --with-keys) # Also copy ssh keys
-            with_keys=1
-            shift;;
-        -p | --with-packages) # Install and update packages
-            with_packages=1
-            shift;;
-        -s | --silent) # Silent install
-            export silent=1
-            shift;;
-        -f | --force) # Overwrite existing files
-            force=1
-            shift;;
-        -* | --*)
-            printf "Warning: Unknown option: $1" >&2
-            exit 1;;
-        *)
-            break;;
-    esac
-done
 
 # Download and extract the repository to the home directory if the directory is missing
 if [ ! -d ${DOTFILES_DIRECTORY} ]; then
