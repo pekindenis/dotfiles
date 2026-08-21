@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+
+if [[ -f /usr/share/bash-completion/bash_completion ]]; then
+    source /usr/share/bash-completion/bash_completion
+elif [[ -f /usr/local/etc/bash_completion ]]; then
+    source /usr/local/etc/bash_completion
+fi
+
+if [[ -f /usr/share/bash-completion/completions/docker ]]; then
+    source /usr/share/bash-completion/completions/docker
+fi
+
+# docker compose shortcut
+dc()
+{
+    docker compose "$@"
+}
+
+_dc()
+{
+    local old_words=("${COMP_WORDS[@]}")
+    local old_cword=$COMP_CWORD
+
+    COMP_WORDS=(docker compose "${COMP_WORDS[@]:1}")
+    COMP_CWORD=$((old_cword + 1))
+
+    _docker
+
+    COMP_WORDS=("${old_words[@]}")
+    COMP_CWORD=$old_cword
+}
+
+complete -F _dc dc
