@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
 
 alias d="cd ~/Загрузки"
-alias dc="docker compose "
+
+#alias dc="docker compose "
+dc()
+{
+    docker compose "$@"
+}
